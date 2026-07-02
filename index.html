@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيادة ربيل لطب الأسنان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght=500;600;700&family=Tajawal:wght=300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  :root{
+    --nile-deep:#0E3B36;
+    --nile-mid:#1F6F64;
+    --nile-bright:#2F9E86;
+    --sand:#F6F1E7;
+    --sand-warm:#EEE3CC;
+    --clay:#C1622B;
+    --clay-light:#E4A26B;
+    --ink:#16241F;
+    --white:#FFFFFF;
+    --shadow: 0 12px 30px rgba(14,59,54,.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Tajawal', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.75;
+    overflow-x:hidden;
+    padding-top: 80px;
+  }
+  h1,h2,h3,h4,.logo,.eyebrow-title{font-family:'El Messiri', serif;}
+  a{text-decoration:none; color:inherit; transition: 0.3s ease;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  
+  .eyebrow{
+    display:inline-block; font-size:13px; font-weight:700; letter-spacing:.5px;
+    color:var(--clay); background:rgba(193,98,43,.1); padding:6px 16px;
+    border-radius:100px; margin-bottom:14px;
+  }
+  section{padding:96px 0;}
+  
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:15px 30px;
+    border-radius:100px; font-weight:700; font-size:15px; cursor:pointer;
+    border:2px solid transparent; transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{background:var(--clay); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 266px rgba(193,98,43,.32); background: #a85220;}
+  .btn-ghost{background:transparent; border-color:rgba(255,255,255,.5); color:var(--white);}
+  .btn-ghost:hover{background:rgba(255,255,255,.12); transform:translateY(-3px);}
+  .btn-dark{background:var(--nile-deep); color:var(--white);}
+  .btn-dark:hover{transform:translateY(-3px); box-shadow:0 14px 26px rgba(14,59,54,.28);}
+
+  /* HEADER */
+  header{
+    position:fixed; inset-inline:0; top:0; z-index:100;
+    background:rgba(246,241,231,.95); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(14,59,54,.08);
+    transition:all .3s ease;
+  }
+  header.scrolled{background: var(--white); box-shadow:0 8px 24px rgba(14,59,54,.08);}
+  .nav-wrap{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:1180px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; font-size:24px; font-weight:700; color:var(--nile-deep); line-height:1.2;}
+  .logo i{font-size:24px; display:inline-flex; align-items:center; justify-content:center;}
+  
+  .nav-links{display:flex; gap:34px; font-weight:500; font-size:15px;}
+  .nav-links a{position:relative; padding:4px 0; color:var(--ink);}
+  .nav-links a::after{content:'';position:absolute; right:0; bottom:-2px; width:0; height:2px; background:var(--clay); transition:width .25s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a.active::after{width:100%;}
+  
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .nav-cta .btn-primary{padding:11px 22px; font-size:14px;}
+  
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--nile-deep); transition: 0.3s ease;}
+
+  /* HERO */
+  .hero{
+    position:relative; padding:80px 0 120px; overflow:hidden;
+    background:radial-gradient(120% 90% at 20% 0%, #12463F 0%, var(--nile-deep) 55%, #0A2B27 100%);
+    color:var(--white);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center;}
+  .hero h1{font-size:52px; line-height:1.28; font-weight:700; margin-bottom:22px;}
+  .hero h1 em{font-style:normal; color:var(--clay-light);}
+  .hero p{font-size:17px; color:rgba(255,255,255,.78); max-width:480px; margin-bottom:34px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  
+  .hero-trust{display:flex; gap:28px; flex-wrap:wrap;}
+  .hero-trust div{display:flex; flex-direction:column;}
+  .hero-trust strong{font-family:'El Messiri',serif; font-size:26px; color:var(--clay-light);}
+  .hero-trust span{font-size:13px; color:rgba(255,255,255,.65);}
+
+  .hero-visual{position:relative; height:420px; display:flex; align-items:center; justify-content:center;}
+  .arc-ring{
+    position:absolute; width:380px; height:380px; border-radius:50%;
+    border:1.5px dashed rgba(255,255,255,.18);
+    animation:spin 40s linear infinite;
+  }
+  .arc-ring.two{width:300px; height:300px; border-color:rgba(228,162,107,.35); animation-duration:30s; animation-direction:reverse;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  
+  /* الحل النهائي والجذري لمشكلة اللوغو الرمادي */
+  .hero-tooth-center{
+    position:absolute; width:260px; height:260px;
+    display:flex; align-items:center; justify-content:center;
+    background:transparent; /* ألغينا الخلفية البيضاء لأن اللوغو داخله مستطيل رمادي */
+    border-radius:50%;
+    padding:10px;
+    overflow: hidden;
+  }
+  .hero-tooth-center img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* دمج ذكي يخفي الخلفية الرمادية تماماً ويترك الشعار الأزرق يطفو فوق الخلفية الخضراء للعيادة */
+    mix-blend-mode: multiply; 
+    filter: brightness(1.1) contrast(1.15); /* تحسين تباين ألوان الشعار بعد الدمج */
+  }
+
+  /* SERVICES (SMILE ARCH) */
+  .services{background:var(--sand);}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 64px;}
+  .section-head h2{font-size:36px; color:var(--nile-deep); margin-bottom:16px;}
+  .section-head p{color:#4B5A54; font-size:16px;}
+
+  .arch{display:flex; justify-content:center; align-items:flex-end; gap:18px; margin-bottom:56px; padding:0 10px;}
+  .tooth-btn{
+    background:var(--white); border:2px solid transparent; border-radius:22px 22px 30px 30px;
+    width:150px; padding:26px 14px 20px; text-align:center; cursor:pointer;
+    box-shadow:var(--shadow); transition:all .3s ease;
+  }
+  .tooth-btn i{font-size:34px; margin-bottom:12px; color:var(--nile-mid); display:block;}
+  .tooth-btn h3{font-size:15px; color:var(--ink); font-weight:700; font-family:'Tajawal',sans-serif;}
+  .tooth-btn:hover, .tooth-btn.active{transform:translateY(-10px); border-color:var(--clay); box-shadow:0 20px 34px rgba(193,98,43,.2);}
+  .tooth-btn.active i{color:var(--clay);}
+  
+  /* تدرج الارتفاعات لتأثير القوس */
+  .arch-1, .arch-6 { transform: translateY(0); }
+  .arch-2, .arch-5 { transform: translateY(-15px); }
+  .arch-3, .arch-4 { transform: translateY(-30px); }
+
+  .service-content { max-width: 800px; margin: 0 auto; }
+  .service-detail{
+    background:var(--white); border-radius:24px; box-shadow:var(--shadow);
+    padding:44px; display:grid; grid-template-columns:auto 1fr; gap:30px; align-items:center;
+    border-right:5px solid var(--clay); display: none;
+  }
+  .service-detail.active { display: grid; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from{opacity:0; transform: translateY(10px);} to{opacity:1; transform: translateY(0);} }
+
+  .service-detail .icon-badge{
+    width:74px; height:74px; border-radius:20px; background:rgba(31,111,100,.1);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .service-detail .icon-badge i{font-size:32px; color:var(--nile-mid);}
+  .service-detail h3{font-size:22px; color:var(--nile-deep); margin-bottom:8px;}
+  .service-detail p{color:#4B5A54; font-size:15px;}
+
+  /* STATS STRIP */
+  .stats{background:var(--nile-deep); color:var(--white); padding: 60px 0;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); text-align:center; gap:20px;}
+  .stats-grid strong{display:block; font-family:'El Messiri',serif; font-size:38px; color:var(--clay-light); margin-bottom: 5px;}
+  .stats-grid span{font-size:14px; color:rgba(255,255,255,.7);}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:70px; align-items:center;}
+  .about-visual{
+    position:relative; background:linear-gradient(160deg, var(--nile-mid), var(--nile-deep));
+    border-radius:28px; height:420px; overflow:hidden;
+    display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.1); font-size: 150px;
+  }
+  .about-visual .badge-float{
+    position:absolute; bottom:26px; left:26px; background:var(--white); border-radius:18px;
+    padding:18px 22px; box-shadow:var(--shadow); display:flex; align-items:center; gap:12px; color: var(--ink); font-size: 16px;
+  }
+  .about-visual .badge-float i{font-size:30px; color:var(--clay);}
+  .about-visual .badge-float strong{display:block; font-size:14px; color:var(--nile-deep);}
+  .about-visual .badge-float span{font-size:12px; color:#5c6a64;}
+  
+  .about-text h2{font-size:34px; color:var(--nile-deep); margin-bottom:20px;}
+  .about-text p{color:#42504A; margin-bottom:18px; font-size:15.5px;}
+  .about-list{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:26px;}
+  .about-list li{display:flex; gap:10px; align-items:flex-start; font-size:14.5px; color:#33413C;}
+  .about-list i{font-size:18px; color:var(--nile-mid); flex-shrink:0; margin-top:4px;}
+
+  /* DOCTORS */
+  .doctors{background:var(--sand-warm);}
+  .doctor-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .doctor-card{background:var(--white); border-radius:22px; padding:30px 24px; text-align:center; box-shadow:var(--shadow); transition:transform .3s ease;}
+  .doctor-card:hover{transform:translateY(-8px);}
+  .avatar{
+    width:92px; height:92px; border-radius:50%; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center; font-family:'El Messiri',serif;
+    font-size:28px; font-weight:700; color:var(--white);
+  }
+  .avatar.a1{background:linear-gradient(135deg, var(--nile-mid), var(--nile-deep));}
+  .avatar.a2{background:linear-gradient(135deg, var(--clay), #9a4a1f);}
+  .avatar.a3{background:linear-gradient(135deg, #2F9E86, var(--nile-mid));}
+  
+  .doctor-card h3{font-size:18px; color:var(--nile-deep); margin-bottom:4px;}
+  .doctor-card .role{color:var(--clay); font-size:13px; font-weight:700; margin-bottom:12px;}
+  .doctor-card p{font-size:13.5px; color:#5c6a64;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .testi-card{background:var(--white); border-radius:20px; padding:32px 26px; box-shadow:var(--shadow); position:relative;}
+  .testi-card i.quote-icon{font-size:30px; color:rgba(193,98,43,.35); margin-bottom:14px; display: block;}
+  .testi-card p{font-size:14.5px; color:#3c4a45; margin-bottom:20px;}
+  .testi-name{display:flex; align-items:center; gap:12px;}
+  .testi-dot{width:38px; height:38px; border-radius:50%; background:var(--sand-warm); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--nile-deep); font-family:'El Messiri',serif;}
+  .testi-name strong{display:block; font-size:14px; color:var(--nile-deep);}
+  .testi-name span{font-size:12px; color:#7c8a84;}
+
+  /* CONTACT */
+  .contact{background:var(--nile-deep); color:var(--white); position:relative; overflow:hidden;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px;}
+  .contact-info h2{font-size:32px; margin-bottom:18px;}
+  .contact-info > p{color:rgba(255,255,255,.72); margin-bottom:34px; font-size:15px;}
+  
+  .info-row{display:flex; align-items:center; gap:16px; margin-bottom:22px;}
+  .info-row .ic{width:46px; height:46px; border-radius:14px; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .info-row .ic i{font-size:20px; color:var(--clay-light);}
+  .info-row strong{display:block; font-size:14px;}
+  .info-row span{font-size:13px; color:rgba(255,255,255,.65);}
+
+  .contact-form{background:var(--white); border-radius:24px; padding:36px; color:var(--ink); box-shadow: var(--shadow);}
+  .contact-form h3{color:var(--nile-deep); font-size:20px; margin-bottom:22px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;}
+  
+  .contact-form input, .contact-form select, .contact-form textarea{
+    width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid #e4ded0;
+    font-family:'Tajawal',sans-serif; font-size:14px; background:var(--sand); color:var(--ink);
+    transition: 0.3s;
+  }
+  .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus{outline:none; border-color:var(--nile-mid); background: var(--white);}
+  .contact-form textarea{min-height:100px; resize:vertical; margin-bottom:18px;}
+  .contact-form .btn-primary{width:100%; justify-content:center;}
+
+  /* FOOTER */
+  footer{background:#0A2B27; color:rgba(255,255,255,.7); padding:60px 0 26px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:44px;}
+  .footer-grid .logo{color:var(--white); margin-bottom:14px;}
+  .footer-grid p{font-size:13.5px; line-height:1.8;}
+  .footer-grid h4{color:var(--white); font-size:15px; margin-bottom:16px;}
+  .footer-grid li{margin-bottom:10px; font-size:13.5px;}
+  .footer-grid a:hover{color:var(--clay-light); padding-right: 5px;}
+  
+  .social-row{display:flex; gap:10px; margin-top:16px;}
+  .social-row a{width:38px; height:38px; border-radius:10px; background:rgba(255,255,255,.08); display:flex; align-items:center; justify-content:center;}
+  .social-row a:hover{background:var(--clay); color: var(--white);}
+  .social-row i{font-size:17px;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:22px; text-align:center; font-size:12.5px;}
+
+  /* WHATSAPP FLOAT */
+  .wa-float{
+    position:fixed; bottom:26px; left:26px; z-index:90; width:58px; height:58px; border-radius:50%;
+    background:#22c55e; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 26px rgba(34,197,94,.4);
+    animation:pulse 2.4s infinite; color: white; font-size: 30px;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 12px 26px rgba(34,197,94,.4);}50%{box-shadow:0 12px 26px rgba(34,197,94,.7), 0 0 0 8px rgba(34,197,94,.12);}}
+
+  /* RESPONSIVE DESIGN */
+  @media (max-width:920px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-visual{height:280px; order:-1;}
+    .stats-grid, .doctor-grid, .testi-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .arch{flex-wrap:wrap; gap: 10px;}
+    .arch-1,.arch-2,.arch-3,.arch-4,.arch-5,.arch-6{transform: none; margin-bottom:0;}
+    .tooth-btn{width:calc(33.33% - 10px);}
+  }
+  
+  @media (max-width:680px) {
+    .nav-links{
+      display:none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; 
+      background: var(--white); padding: 20px; box-shadow: var(--shadow); gap: 15px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-cta .btn-primary span { display:none; }
+    .nav-cta .btn-primary::before { content: "\f017"; font-family: "Font Awesome 5 Free"; font-weight: 900; }
+    .burger{display:flex;}
+    .burger.toggle span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+    .burger.toggle span:nth-child(2) { opacity: 0; }
+    .burger.toggle span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+    
+    .hero h1{font-size:34px;}
+    section{padding:64px 0;}
+    .stats-grid, .doctor-grid, .testi-grid, .form-row, .footer-grid{grid-template-columns:1fr;}
+    .service-detail{grid-template-columns:1fr; text-align:center; padding: 20px;}
+    .service-detail .icon-badge{margin:0 auto;}
+    .tooth-btn{width:calc(50% - 10px);}
+    .hero-tooth-center{width:160px; height:160px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <i class="fa-solid fa-tooth" style="color: var(--clay);"></i> <span>عيادة ربيل</span>
+    </a>
+    
+    <nav class="nav-links" id="navLinks">
+      <a href="#" class="active">الرئيسية</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#about">من نحن</a>
+      <a href="#doctors">أطباؤنا</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary"><span>احجز موعداً</span></a>
+      <button class="burger" id="burgerMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">حاسين بيك</span>
+      <h1>كل حاجه ولا الضرس</h1>
+      <p>في عيادة ربيل، نجمع بين أحدث التقنيات الطبية والخبرة العالية لنقدم لك أفضل تجربة علاجية مريحة وبدون ألم.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">احجز استشارتك الآن</a>
+        <a href="#services" class="btn btn-ghost">استكشف خدماتنا</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>+500</strong><span>حالة ناجحة</span></div>
+        <div><strong>9+</strong><span>سنة خبرة</span></div>
+        <div><strong>100%</strong><span>رعاية آمنة</span></div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="arc-ring"></div>
+      <div class="arc-ring two"></div>
+      <div class="hero-tooth-center">
+        <img src="preview.webp" alt="شعار عيادة ربيل الرئيسي" class="center-logo">
+      </div>
+    </div>
+  </div>
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,90 480,0 720,30 C960,60 1200,20 1440,50 L1440,90 L0,90 Z" fill="#F6F1E7"/></svg>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">خدمات متميزة</span>
+      <h2>ما نقدمه في عيادة ربيل</h2>
+      <p>تغطية شاملة لكل احتياجات صحة وجمال أسنانك بأحدث الأجهزة الطبية</p>
+    </div>
+    
+    <div class="arch">
+      <div class="tooth-btn arch-1 active" data-target="service-1">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <h3>تجميل الأسنان</h3>
+      </div>
+      <div class="tooth-btn arch-2" data-target="service-2">
+        <i class="fa-solid fa-tooth"></i>
+        <h3>زراعة الأسنان</h3>
+      </div>
+      <div class="tooth-btn arch-3" data-target="service-3">
+        <i class="fa-solid fa-align-center"></i>
+        <h3>تقويم الأسنان</h3>
+      </div>
+      <div class="tooth-btn arch-4" data-target="service-4">
+        <i class="fa-solid fa-shield-heart"></i>
+        <h3>علاج اللثة</h3>
+      </div>
+      <div class="tooth-btn arch-5" data-target="service-5">
+        <i class="fa-solid fa-baby"></i>
+        <h3>أسنان الأطفال</h3>
+      </div>
+      <div class="tooth-btn arch-6" data-target="service-6">
+        <i class="fa-solid fa-house-medical"></i>
+        <h3>جراحة الفم</h3>
+      </div>
+    </div>
+    
+    <div class="service-content">
+      <div class="service-detail active" id="service-1">
+        <div class="icon-badge"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+        <div>
+          <h3>تجميل الأسنان وابتسامة هوليود</h3>
+          <p>نقدم أفضل عدسات الأسنان (الفينير واللومينير) وتبييض الأسنان بالليزر للحصول على ابتسامة طبيعية ومشرقة تزيد من ثقتك بنفسك.</p>
+        </div>
+      </div>
+      
+      <div class="service-detail" id="service-2">
+        <div class="icon-badge"><i class="fa-solid fa-tooth"></i></div>
+        <div>
+          <h3>زراعة الأسنان بأحدث التقنيات</h3>
+          <p>تعويض الأسنان المفقودة بأجود الخامات الألمانية والسويسرية وبنسبة نجاح تتعدى 99% وبدون ألم.</p>
+        </div>
+      </div>
+
+      <div class="service-detail" id="service-3">
+        <div class="icon-badge"><i class="fa-solid fa-align-center"></i></div>
+        <div>
+          <h3>تقويم الأسنان (العادي والشفاف)</h3>
+          <p>تعديل اصطفاف الأسنان وعلاج مشاكل الفكين بأحدث أنواع التقويم الشفاف غير المرئي لمظهر مريح وجذاب.</p>
+        </div>
+      </div>
+
+      <div class="service-detail" id="service-4">
+        <div class="icon-badge"><i class="fa-solid fa-shield-heart"></i></div>
+        <div>
+          <h3>علاج وتجميل اللثة</h3>
+          <p>علاج نزيف اللثة وتوريدها بالليزر، وإزالة الابتسامة اللثوية للحصول على مظهر متناسق وصحي.</p>
+        </div>
+      </div>
+
+      <div class="service-detail" id="service-5">
+        <div class="icon-badge"><i class="fa-solid fa-baby"></i></div>
+        <div>
+          <h3>طب أسنان الأطفال</h3>
+          <p>رعاية خاصة لأسنان أطفالكم في بيئة مرحة وخالية من الخوف، مع تقديم جلسات الفلورايد وحشو اللباء.</p>
+        </div>
+      </div>
+
+      <div class="service-detail" id="service-6">
+        <div class="icon-badge"><i class="fa-solid fa-house-medical"></i></div>
+        <div>
+          <h3>جراحة الفم والفكين</h3>
+          <p>خلع الأسنان المطمورة وضرس العقل بجراحة ميكروسكوبية دقيقة تضمن سرعة الشفاء والتئام الجروح.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong>3</strong><span>أخصائي واستشاري</span></div>
+    <div><strong>0%</strong><span>نسبة الألم</span></div>
+    <div><strong>5</strong><span>غرفة عيادة مجهزة</span></div>
+    <div><strong>100%</strong><span>رضا المرضى</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-visual">
+      <i class="fa-solid fa-hospital"></i>
+      <div class="badge-float">
+        <i class="fa-solid fa-award"></i>
+        <div>
+          <strong>عيادة معتمدة دولياً</strong>
+          <span>أعلى معايير التعقيم</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="eyebrow">من نحن</span>
+      <h2>لماذا يختار المرضى عيادة ربيل لطب الأسنان؟</h2>
+      <p>نحن لسنا مجرد عيادة أسنان، بل نحن مركز متكامل يهدف إلى تقديم تجربة علاجية فاخرة. نهتم بأدق التفاصيل لضمان راحتك ورضاك التام من أول زيارة.</p>
+      <ul class="about-list">
+        <li><i class="fa-solid fa-circle-check"></i> طاقم طبي من حملة الدكتوراه والزمالات العالمية.</li>
+        <li><i class="fa-solid fa-circle-check"></i> أحدث أجهزة الأشعة ثلاثية الأبعاد والتعقيم الرقمي.</li>
+        <li><i class="fa-solid fa-circle-check"></i> خطط علاجية مرنة ومخصصة لكل مريض.</li>
+        <li><i class="fa-solid fa-circle-check"></i> متابعة مستمرة ودورية بعد انتهاء العلاج.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="doctors" id="doctors">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">طاقمنا الطبي</span>
+      <h2>نخبة من أفضل أطباء الأسنان</h2>
+      <p>أطباؤنا متميزون بالخبرة الطويلة والتعامل الراقي لضمان أفضل رعاية لك</p>
+    </div>
+    <div class="doctor-grid">
+      <div class="doctor-card">
+        <div class="avatar a1">د.أ</div>
+        <h3>د. أحمد العبيد</h3>
+        <p class="role">استشاري زراعة الأسنان</p>
+        <p>زمالة البورد الألماني في زراعة وتعويضات الأسنان المفقودة.</p>
+      </div>
+      <div class="doctor-card">
+        <div class="avatar a2">د.س</div>
+        <h3>د. سارة مصطفى</h3>
+        <p class="role">أخصائية تجميل الأسنان</p>
+        <p>خبيرة ابتسامة هوليود وفينير الأسنان الرقمي بخبرة 10 سنوات.</p>
+      </div>
+      <div class="doctor-card">
+        <div class="avatar a3">د.م</div>
+        <h3>د. محمد علي</h3>
+        <p class="role">استشاري تقويم الأسنان</p>
+        <p>أخصائي معتمد لتقويم الأسنان الشفاف وغير المرئي للكبار والأطفال.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">آراء المرضى</span>
+      <h2>ماذا يقولون عنا؟</h2>
+      <p>ثقة مرضانا هي أكبر دافع لنا للاستمرار في تقديم الأفضل</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <p>"تجربة رائعة جداً! عملت زراعة لثلاثة أسنان مع د. أحمد ولم أشعر بأي ألم أثناء أو بعد العملية. العيادة قمة في النظافة والتعقيم."</p>
+        <div class="testi-name">
+          <div class="testi-dot">ع</div>
+          <div><strong>عمر الهادي</strong><span>مريض زراعة أسنان</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <p>"دكتورة سارة يدها خفيفة جداً، عملت عندها تبييض ليزر وفينير والنتيجة صراحة غيرت شكلي تماماً وزادت ثقتي بنفسي. شكراً ربيل!"</p>
+        <div class="testi-name">
+          <div class="testi-dot">ن</div>
+          <div><strong>ندى الطيب</strong><span>مريضة تجميل أسنان</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <i class="fa-solid fa-quote-right quote-icon"></i>
+        <p>"المكان ممتاز ومناسب جداً للأطفال، ابني كان يخاف من عيادات الأسنان لكن هنا تعاملوا معه بلطف كبير وعالجوا أسنانه بدون بكاء."</p>
+        <div class="testi-name">
+          <div class="testi-dot">م</div>
+          <div><strong>منى عبد الرحمن</strong><span>أم لمريض ب عيادة الأطفال</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <h2>ابدأ رحلتك نحو ابتسامة مثالية اليوم</h2>
+      <p>يسعدنا استقبال اتصالاتكم واستفساراتكم وحجز مواعيدكم على مدار الأسبوع.</p>
+      <div class="info-row">
+        <div class="ic"><i class="fa-solid fa-phone"></i></div>
+        <div><strong>اتصل بنا مباشرة</strong><span>+249 123 456 789</span></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fa-solid fa-envelope"></i></div>
+        <div><strong>البريد الإلكتروني</strong><span>info@rabeelsmile.com</span></div>
+      </div>
+      <div class="info-row">
+        <div class="ic"><i class="fa-solid fa-location-dot"></i></div>
+        <div><strong>موقع العيادة</strong><span>الخرطوم، شارع المطار - برج الطبية</span></div>
+      </div>
+    </div>
+    
+    <div class="contact-form">
+      <h3>طلب حجز موعد استشارة</h3>
+      <form action="#" onsubmit="event.preventDefault(); alert('تم استلام طلبك، سنتصل بك قريباً!');">
+        <div class="form-row">
+          <input type="text" placeholder="الاسم الكامل" required>
+          <input type="tel" placeholder="رقم الهاتف" required>
+        </div>
+        <div class="form-row">
+          <select required>
+            <option value="" disabled selected>اختر الخدمة المطلوبة</option>
+            <option value="1">تجميل الأسنان</option>
+            <option value="2">زراعة الأسنان</option>
+            <option value="3">تقويم الأسنان</option>
+            <option value="4">أخرى</option>
+          </select>
+          <input type="date" required>
+        </div>
+        <textarea placeholder="رسالة إضافية أو تفاصيل عن حالتك الطبية..."></textarea>
+        <button type="submit" class="btn btn-primary">إرسال طلب الحجز</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="logo" style="color:white;">
+        <i class="fa-solid fa-tooth" style="color:var(--clay-light)"></i> <span>عيادة ربيل</span>
+      </div>
+      <p>مركز متكامل لطب وتجميل الأسنان يسعى لتقديم أرقى الخدمات الطبية وبأعلى معايير الجودة العالمية.</p>
+      <div class="social-row">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#doctors">أطباؤنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>ساعات العمل</h4>
+      <ul>
+        <li>السبت - الخميس: 9:00 ص - 9:00 م</li>
+        <li>الجمعة: مغلق</li>
+      </ul>
+    </div>
+    <div>
+      <h4>الدعم والمساعدة</h4>
+      <ul>
+        <li><a href="#contact">الشكاوي والاقتراحات</a></li>
+        <li><a href="#">سياسة الخصوصية</a></li>
+        <li><a href="#contact">الأسئلة الشائعة</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 جميع الحقوق محفوظة لعيادة ربيل لطب الأسنان. تصميم باحترافية.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/249123456789" class="wa-float" target="_blank">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  const burgerMenu = document.getElementById('burgerMenu');
+  const navLinks = document.getElementById('navLinks');
+  
+  burgerMenu.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+    burgerMenu.classList.toggle('toggle');
+  });
+
+  const toothBtns = document.querySelectorAll('.tooth-btn');
+  const serviceDetails = document.querySelectorAll('.service-detail');
+
+  toothBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      toothBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      serviceDetails.forEach(detail => detail.classList.remove('active'));
+      const targetId = btn.getAttribute('data-target');
+      document.getElementById(targetId).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
